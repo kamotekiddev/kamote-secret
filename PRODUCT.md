@@ -32,7 +32,7 @@ Two keys. Signing in (email/password or Google) only gets you into the app; ever
 - UI library is open: Chakra UI is current but may be replaced in the redesign.
 - Product name, wording (including "Encrypt"/"Decrypt"), and copy are open to change.
 - Must work laptop-first and be fully usable on a phone.
-- Known security issue, out of design scope: decrypting writes plaintext back to the database (`isDecrypted`); the encrypted/decrypted state persists across sessions until re-encrypted.
+- Known security issue, out of design scope: secrets are AES-encrypted with the bcrypt hash of the phrase, which is stored on the user record, so the server can decrypt any secret without the phrase. "Unlocked" is only the `isDecrypted` flag, which makes the list API return plaintext; it persists across sessions until the secret is locked again.
 
 ## Brand Commitments
 
