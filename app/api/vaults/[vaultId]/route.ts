@@ -2,6 +2,10 @@ import { NextResponse } from "next/server";
 
 import prismadb from "@/libs/prismadb";
 import getCurrentUser from "@/libs/getCurrentUser";
+import findOwnedVault from "@/libs/findOwnedVault";
+
+const notFound = () =>
+  NextResponse.json({ message: "Vault not found" }, { status: 404 });
 
 interface Params {
   params: { vaultId: string };
@@ -17,10 +21,11 @@ export async function GET(req: Request, { params }: Params) {
     if (!id)
       return NextResponse.json({ message: "Invalid Data" }, { status: 400 });
 
-    const vault = await prismadb.vault.findUnique({
-      where: { id },
+    const vault = await prismadb.vault.findFirst({
+      where: { id, userId: user.id },
       include: { secrets: true },
     });
+    if (!vault) return notFound();
 
     return NextResponse.json(vault);
   } catch (error) {
@@ -37,6 +42,8 @@ export async function DELETE(req: Request, { params }: Params) {
       return NextResponse.json({ message: "Unauthorized" }, { status: 401 });
     if (!id)
       return NextResponse.json({ message: "Invalid Data" }, { status: 400 });
+
+    if (!(await findOwnedVault(id, user.id))) return notFound();
 
     const deletedVault = await prismadb.vault.delete({ where: { id } });
 
@@ -60,6 +67,8 @@ export async function PUT(req: Request, { params }: Params) {
       return NextResponse.json({ message: "Unauthorized" }, { status: 401 });
     if (!id)
       return NextResponse.json({ message: "Invalid Data" }, { status: 400 });
+
+    if (!(await findOwnedVault(id, user.id))) return notFound();
 
     const updatedVault = await prismadb.vault.update({
       where: { id },

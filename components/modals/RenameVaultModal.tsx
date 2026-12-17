@@ -1,5 +1,6 @@
 "use client";
 
+import { useEffect } from "react";
 import * as z from "zod";
 import { useParams } from "next/navigation";
 import { isAxiosError } from "axios";
@@ -7,11 +8,6 @@ import { zodResolver } from "@hookform/resolvers/zod";
 import { useForm } from "react-hook-form";
 import {
   Button,
-  FormControl,
-  FormHelperText,
-  FormLabel,
-  HStack,
-  Input,
   Modal,
   ModalBody,
   ModalContent,
@@ -20,19 +16,20 @@ import {
   ModalOverlay,
   useToast,
 } from "@/components/chakra-components";
+import FormInput from "../forms/FormInput";
 import useRenameVaultModal from "@/hooks/useRenameVaultModal";
 import useRenameVault from "@/hooks/useRenameVault";
+import useFetchVaultById from "@/hooks/useFetchVaultById";
 
 const formSchema = z.object({
-  name: z.string().nonempty(),
+  name: z.string().trim().min(1, { message: "Give the vault a name" }),
 });
-
-const defaultValues: z.infer<typeof formSchema> = { name: "" };
 
 const RenameVaultModal = () => {
   const toast = useToast();
   const { vaultId } = useParams();
   const { isOpen, onClose } = useRenameVaultModal();
+  const { data: vault } = useFetchVaultById(vaultId as string);
   const { mutateAsync: renameVault, isLoading } = useRenameVault();
 
   const {
@@ -41,61 +38,48 @@ const RenameVaultModal = () => {
     reset,
     formState: { errors },
   } = useForm<z.infer<typeof formSchema>>({
-    defaultValues,
+    defaultValues: { name: "" },
     resolver: zodResolver(formSchema),
   });
 
-  const handleClose = () => {
-    reset(defaultValues);
-    onClose();
-  };
+  useEffect(() => {
+    if (isOpen) reset({ name: vault?.name ?? "" });
+  }, [isOpen, vault?.name, reset]);
 
   const onSubmit = async (values: z.infer<typeof formSchema>) => {
     try {
-      const { data } = await renameVault({
-        id: vaultId as string,
-        data: values,
-      });
-      toast({ title: "Success", description: data.message, status: "success" });
-      handleClose();
+      const { data } = await renameVault({ id: vaultId as string, data: values });
+      toast({ title: "Vault renamed", description: data.message, status: "success" });
+      onClose();
     } catch (error) {
       if (isAxiosError<{ message: string }>(error))
         toast({
-          title: "Error",
-          description: error.response?.data.message,
+          title: "Couldn't rename the vault",
+          description: error.response?.data.message || "Please try again.",
           status: "error",
         });
     }
   };
 
   return (
-    <Modal isOpen={isOpen} onClose={handleClose} isCentered>
+    <Modal isOpen={isOpen} onClose={onClose} isCentered size="sm">
       <ModalOverlay />
-      <ModalContent as="form" onSubmit={handleSubmit(onSubmit)}>
-        <ModalHeader>Rename Vault</ModalHeader>
+      <ModalContent as="form" onSubmit={handleSubmit(onSubmit)} noValidate>
+        <ModalHeader>Rename vault</ModalHeader>
         <ModalBody>
-          <FormControl>
-            <FormLabel>Name</FormLabel>
-            <Input {...register("name")} />
-            <FormHelperText color="red.500">
-              {errors.name?.message}
-            </FormHelperText>
-          </FormControl>
+          <FormInput
+            label="Name"
+            autoComplete="off"
+            autoFocus
+            {...register("name")}
+            error={errors.name?.message}
+          />
         </ModalBody>
         <ModalFooter>
-          <HStack>
-            <Button variant="outline" onClick={handleClose}>
-              Close
-            </Button>
-            <Button
-              isLoading={isLoading}
-              variant="solid"
-              type="submit"
-              colorScheme="teal"
-            >
-              Rename
-            </Button>
-          </HStack>
+          <Button onClick={onClose}>Cancel</Button>
+          <Button isLoading={isLoading} variant="primary" type="submit">
+            Rename
+          </Button>
         </ModalFooter>
       </ModalContent>
     </Modal>

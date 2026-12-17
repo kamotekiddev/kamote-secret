@@ -1,9 +1,12 @@
+"use client";
+
 import { FiLogOut, FiMoreHorizontal } from "react-icons/fi";
 import { useSession, signOut } from "next-auth/react";
 import {
   Avatar,
   Box,
   HStack,
+  Icon,
   Menu,
   MenuButton,
   MenuItem,
@@ -16,39 +19,32 @@ const UserButton = () => {
   const { data: session } = useSession();
 
   return (
-    <Menu>
-      <MenuButton w="full" role="group">
-        <HStack
-          p={2}
-          spacing={5}
-          rounded="lg"
-          align="center"
-          transition="all 300ms ease"
-          _groupHover={{ bg: "gray.100" }}
-          zIndex={1000}
-        >
-          <Avatar
-            size="sm"
-            src={session?.user?.image!}
-            name={session?.user?.name!}
-          />
-          <Box flex={1} overflow="hidden">
-            <Text
-              textAlign="left"
-              fontSize="sm"
-              fontWeight="medium"
-              isTruncated
-            >
+    <Menu placement="top-start">
+      <MenuButton
+        w="full"
+        borderRadius="md"
+        p={2}
+        transition="background-color 120ms ease-out"
+        _hover={{ bg: "graphite.hover" }}
+        aria-label="Account menu"
+      >
+        <HStack spacing={3}>
+          <Avatar size="sm" src={session?.user?.image ?? undefined} name={session?.user?.name ?? undefined} />
+          <Box flex={1} minW={0} textAlign="left">
+            <Text fontSize="sm" fontWeight={500} noOfLines={1}>
               {session?.user?.name}
             </Text>
+            <Text fontSize="12px" color="graphite.muted" noOfLines={1}>
+              {session?.user?.email}
+            </Text>
           </Box>
-          <FiMoreHorizontal />
+          <Icon as={FiMoreHorizontal} color="graphite.muted" aria-hidden />
         </HStack>
       </MenuButton>
       <Portal>
         <MenuList>
           <MenuItem onClick={() => signOut()} icon={<FiLogOut />}>
-            Sign Out
+            Sign out
           </MenuItem>
         </MenuList>
       </Portal>

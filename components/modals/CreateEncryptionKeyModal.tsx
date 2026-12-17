@@ -1,13 +1,16 @@
 "use client";
 
-import { useEffect } from "react";
 import * as z from "zod";
 import { useForm } from "react-hook-form";
 import { zodResolver } from "@hookform/resolvers/zod";
+import { useQuery } from "react-query";
+import axios, { AxiosError, isAxiosError } from "axios";
+import { User } from "@prisma/client";
+import { FiAlertTriangle } from "react-icons/fi";
 import {
   Button,
-  HStack,
-  Heading,
+  Flex,
+  Icon,
   Modal,
   ModalBody,
   ModalContent,
@@ -17,27 +20,24 @@ import {
   Text,
   useToast,
 } from "@/components/chakra-components";
-import FormTextArea from "../forms/FormTextArea";
+import FormInput from "../forms/FormInput";
 import useCreateEncryptionKeyModal from "@/hooks/useCreateEncryptionKeyModal";
-import { useQuery } from "react-query";
-import axios, { AxiosError, isAxiosError } from "axios";
-import { User } from "@prisma/client";
 import useCreateEncryptionKey from "@/hooks/useCreateEncryptionKey";
 
-const formSchema = z.object({ secretKey: z.string().min(8) });
+const formSchema = z.object({
+  secretKey: z.string().min(8, { message: "Use at least 8 characters" }),
+});
 
-const defaultValues: z.infer<typeof formSchema> = {
-  secretKey: "",
-};
+const defaultValues: z.infer<typeof formSchema> = { secretKey: "" };
 
 interface SuccessResponse {
   data: { currentUser: User };
 }
+
 const CreateEncryptionKeyModal = () => {
   const toast = useToast();
   const { isOpen, onClose, onOpen } = useCreateEncryptionKeyModal();
-  const { mutateAsync: createEncrytpionKey, isLoading } =
-    useCreateEncryptionKey();
+  const { mutateAsync: createEncryptionKey, isLoading } = useCreateEncryptionKey();
 
   const { data } = useQuery<SuccessResponse, AxiosError, User>({
     queryFn: () => axios.get("/api/user"),
@@ -55,58 +55,64 @@ const CreateEncryptionKeyModal = () => {
     resolver: zodResolver(formSchema),
   });
 
-  const handleCreatePhrase = () => {};
-
+  // The phrase is required: the dialog only closes once one exists.
   const handleClose = () => data?.id && data.secretKey && onClose();
+
   const onSubmit = async (values: z.infer<typeof formSchema>) => {
     try {
-      const { data } = await createEncrytpionKey(values.secretKey);
-      toast({ title: "Success", description: data.message, status: "success" });
+      const { data } = await createEncryptionKey(values.secretKey);
+      toast({ title: "Secret phrase set", description: data.message, status: "success" });
       onClose();
     } catch (error) {
       if (isAxiosError<{ message: string }>(error))
         toast({
-          title: "Error",
-          description:
-            error.response?.data.message || "Please try again later.",
+          title: "Couldn't set your secret phrase",
+          description: error.response?.data.message || "Please try again later.",
           status: "error",
         });
     }
   };
 
   return (
-    <Modal isOpen={isOpen} onClose={handleClose} isCentered>
+    <Modal isOpen={isOpen} onClose={handleClose} isCentered closeOnOverlayClick={false}>
       <ModalOverlay />
-      <ModalContent as="form" onSubmit={handleSubmit(onSubmit)}>
-        <ModalHeader>
-          <Heading size="md">Create Encryption Phrase</Heading>
-          <Text mt={4} fontSize="sm" color="red.500" fontWeight="medium">
-            Note: what you put here cannot be remove or change and will be asked
-            the moment you decrypt any of
-          </Text>
-        </ModalHeader>
+      <ModalContent as="form" onSubmit={handleSubmit(onSubmit)} noValidate>
+        <ModalHeader>Set your secret phrase</ModalHeader>
         <ModalBody>
-          <FormTextArea
-            isRequired
-            label="Secret Phrase"
-            {...register("secretKey")}
-            error={errors.secretKey?.message}
-          />
+          <Text fontSize="sm" color="graphite.muted" lineHeight="1.6">
+            Your login gets you into the app. This phrase is the second key: you&rsquo;ll
+            enter it every time you unlock, lock or delete a secret.
+          </Text>
+          <Flex
+            mt={4}
+            gap={3}
+            p={3}
+            borderRadius="md"
+            border="1px solid"
+            borderColor="amber.border"
+            bg="amber.900"
+            fontSize="13px"
+            color="amber.300"
+          >
+            <Icon as={FiAlertTriangle} mt="2px" flex="none" aria-hidden />
+            <Text>It can&rsquo;t be changed or recovered later. Store it somewhere safe.</Text>
+          </Flex>
+          <Flex mt={5} direction="column">
+            <FormInput
+              label="Secret phrase"
+              type="password"
+              autoComplete="new-password"
+              isRequired
+              {...register("secretKey")}
+              error={errors.secretKey?.message}
+              description="At least 8 characters."
+            />
+          </Flex>
         </ModalBody>
         <ModalFooter>
-          <HStack>
-            <Button variant="outline" onClick={handleClose}>
-              Close
-            </Button>
-            <Button
-              type="submit"
-              colorScheme="green"
-              isLoading={isLoading}
-              onClick={handleCreatePhrase}
-            >
-              Create
-            </Button>
-          </HStack>
+          <Button type="submit" variant="primary" isLoading={isLoading}>
+            Set phrase
+          </Button>
         </ModalFooter>
       </ModalContent>
     </Modal>

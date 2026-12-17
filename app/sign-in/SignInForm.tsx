@@ -7,26 +7,14 @@ import { FaGoogle } from "react-icons/fa";
 import { signIn } from "next-auth/react";
 import { useForm } from "react-hook-form";
 import { useState } from "react";
-import { useRouter, useParams, useSearchParams } from "next/navigation";
-import {
-  Box,
-  FormControl,
-  FormLabel,
-  Input,
-  Checkbox,
-  Stack,
-  Button,
-  Heading,
-  Text,
-  Divider,
-  FormHelperText,
-  useToast,
-} from "@/components/chakra-components";
+import { useRouter, useSearchParams } from "next/navigation";
+import { Box, Button, Flex, Stack, Text, useToast } from "@/components/chakra-components";
+import FormInput from "@/components/forms/FormInput";
 import SignInError from "@/components/SignInError";
 
 const formSchema = z.object({
-  email: z.string().email().nonempty(),
-  password: z.string().nonempty(),
+  email: z.string().trim().email({ message: "Enter a valid email address" }),
+  password: z.string().min(1, { message: "Enter your password" }),
 });
 
 const defaultValues: z.infer<typeof formSchema> = {
@@ -39,13 +27,12 @@ export default function SignInForm() {
   const router = useRouter();
   const searchParams = useSearchParams();
   const [isFormSubmitting, setIsFormSubmitting] = useState(false);
-  const [isGoogleLoading, setIsGoogleLoading] = useState(false)
+  const [isGoogleLoading, setIsGoogleLoading] = useState(false);
 
   const handleGoogleLogin = () => {
-    setIsGoogleLoading(true)
-    signIn("google", {callbackUrl: "/vaults"}).finally(()=> setIsGoogleLoading(false));
-  }
-
+    setIsGoogleLoading(true);
+    signIn("google", { callbackUrl: "/vaults" }).finally(() => setIsGoogleLoading(false));
+  };
 
   const {
     handleSubmit,
@@ -58,23 +45,20 @@ export default function SignInForm() {
 
   const onSubmit = (values: z.infer<typeof formSchema>) => {
     setIsFormSubmitting(true);
-    signIn("credentials", {
-      ...values,
-      redirect: false,
-    })
+    signIn("credentials", { ...values, redirect: false })
       .then((callback) => {
         if (callback?.error)
           return toast({
-            title: "Error",
-            description: "Invalid Credentials",
+            title: "Couldn't sign you in",
+            description: "Check your email and password and try again.",
             status: "error",
           });
         return router.replace("/vaults");
       })
-      .catch((err) =>
+      .catch(() =>
         toast({
-          title: "Error",
-          description: "Internal Server Error",
+          title: "Something went wrong",
+          description: "The server didn't respond. Please try again.",
           status: "error",
         })
       )
@@ -82,55 +66,56 @@ export default function SignInForm() {
   };
 
   return (
-    <Stack
-      as="form"
-      onSubmit={handleSubmit(onSubmit)}
-      spacing={8}
-      w="full"
-      maxW="xl"
-      py={12}
-      px={6}
-    >
-      <Box rounded="lg" boxShadow="lg" p={8}>
-        <Stack align="center" mb={8}>
-          <Heading fontSize="3xl" fontWeight="black">
-            Sign in to your account
-          </Heading>
-        </Stack>
-        <Stack spacing={4}>
-          <FormControl id="email">
-            <FormLabel>Email address</FormLabel>
-            <Input type="email" {...register("email")} />
-            <FormHelperText color="red.500">
-              {errors.email?.message}
-            </FormHelperText>
-          </FormControl>
-          <FormControl id="password">
-            <FormLabel>Password</FormLabel>
-            <Input type="password" {...register("password")} />
-            <FormHelperText color="red.500">
-              {errors.password?.message}
-            </FormHelperText>
-          </FormControl>
-          <SignInError error={searchParams.get("error")!} />
-          <Stack spacing={10}>
-            <Stack rowGap={4}>
-              <Button isLoading={isFormSubmitting} colorScheme="blue" type="submit">
-                Sign in
-              </Button>
-              <Divider />
-              <Button isLoading={isGoogleLoading} leftIcon={<FaGoogle />} onClick={handleGoogleLogin}>
-                Continue with Google
-              </Button>
-              Si
-            </Stack>
-            <Button as={Link} type="button" href="/sign-up" variant="link">
-              Need an account?
-            </Button>
-            S
-          </Stack>
-        </Stack>
-      </Box>
-    </Stack>
+    <Box as="form" onSubmit={handleSubmit(onSubmit)} noValidate>
+      <Text as="h1" fontSize="22px" fontWeight={600} letterSpacing="-0.02em">
+        Sign in
+      </Text>
+      <Text fontSize="sm" color="graphite.muted" mt={1}>
+        Welcome back. Your vaults are where you left them.
+      </Text>
+
+      <Stack spacing={4} mt={6}>
+        <SignInError error={searchParams.get("error") ?? ""} />
+        <FormInput
+          label="Email"
+          type="email"
+          autoComplete="email"
+          {...register("email")}
+          error={errors.email?.message}
+        />
+        <FormInput
+          label="Password"
+          type="password"
+          autoComplete="current-password"
+          {...register("password")}
+          error={errors.password?.message}
+        />
+        <Button isLoading={isFormSubmitting} variant="primary" type="submit" w="full" mt={2}>
+          Sign in
+        </Button>
+      </Stack>
+
+      <Flex align="center" gap={3} my={5} color="graphite.faint" fontSize="12px">
+        <Box flex={1} h="1px" bg="graphite.seam" />
+        or
+        <Box flex={1} h="1px" bg="graphite.seam" />
+      </Flex>
+
+      <Button
+        isLoading={isGoogleLoading}
+        leftIcon={<FaGoogle />}
+        onClick={handleGoogleLogin}
+        w="full"
+      >
+        Continue with Google
+      </Button>
+
+      <Text mt={6} fontSize="sm" color="graphite.muted" textAlign="center">
+        New here?{" "}
+        <Button as={Link} href="/sign-up" variant="link" fontSize="sm">
+          Create an account
+        </Button>
+      </Text>
+    </Box>
   );
 }

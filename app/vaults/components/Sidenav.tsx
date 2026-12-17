@@ -2,12 +2,13 @@
 
 import { useParams } from "next/navigation";
 import { FiPlus } from "react-icons/fi";
-import { Box, Button, Grid, Text } from "@/components/chakra-components";
+import { Box, Button, Flex, Icon, Text } from "@/components/chakra-components";
 
 import useCreateVaultModal from "@/hooks/useCreateVaultModal";
 import useFetchVaults from "@/hooks/useFetchVaults";
-import VaultList from "./VaultList";
 import UserButton from "@/components/UserButton";
+import { Brand, PanelHeader, PanelLabel } from "@/components/ui";
+import VaultList from "./VaultList";
 
 const Sidenav = () => {
   const { onOpen } = useCreateVaultModal();
@@ -15,55 +16,46 @@ const Sidenav = () => {
   const { data: vaults, isLoading } = useFetchVaults();
 
   return (
-    <Grid
-      w="270px"
-      borderRight="1px"
-      borderColor="gray.200"
-      templateRows="auto 1fr auto"
-      overflow="hidden"
-      rowGap={4}
+    <Flex
+      as="nav"
+      aria-label="Vaults"
+      direction="column"
+      h="full"
+      bg="graphite.panel"
+      borderRight={{ md: "1px solid" }}
+      borderColor={{ md: "graphite.seam" }}
     >
-      <Box p={4}>
+      <PanelHeader>
+        <Brand />
+      </PanelHeader>
+      <Flex align="center" justify="space-between" px={4} pt={5} pb={2}>
+        <PanelLabel>Vaults</PanelLabel>
+        <Text as="span" fontFamily="mono" fontSize="12px" color="graphite.muted">
+          {vaults?.length ?? 0}
+        </Text>
+      </Flex>
+      <Box flex={1} overflowY="auto" px={2} pb={2}>
+        <VaultList isLoading={isLoading} vaults={vaults} activeId={vaultId as string} />
         <Button
+          variant="ghost"
+          size="sm"
           w="full"
+          justifyContent="flex-start"
+          mt={1}
+          px={2}
+          h="40px"
+          color="sage.400"
+          leftIcon={<Icon as={FiPlus} boxSize="15px" />}
           onClick={onOpen}
-          variant="outline"
-          rightIcon={<FiPlus />}
+          _hover={{ bg: "graphite.hover", color: "sage.300" }}
         >
-          New Vault
+          New vault
         </Button>
       </Box>
-      <Grid templateRows="auto 1fr">
-        <Box px={8}>
-          <Text fontSize="sm" fontWeight="bold" color="teal">
-            Your Vaults ({vaults?.length || 0})
-          </Text>
-        </Box>
-        <Box
-          p={4}
-          overflow="auto"
-          css={{
-            "&::-webkit-scrollbar": {
-              width: "0px",
-            },
-          }}
-        >
-          <VaultList
-            isLoading={isLoading}
-            vaults={vaults}
-            activeId={vaultId as string}
-          />
-        </Box>
-      </Grid>
-      <Box
-        p={4}
-        overflow="hidden"
-        borderTopWidth="1px"
-        borderTopColor="gray.200"
-      >
+      <Box p={2} borderTop="1px solid" borderColor="graphite.seam">
         <UserButton />
       </Box>
-    </Grid>
+    </Flex>
   );
 };
 

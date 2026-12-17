@@ -1,6 +1,7 @@
 import bcrypt from "bcrypt";
 import getCurrentUser from "@/libs/getCurrentUser";
 import prismadb from "@/libs/prismadb";
+import findOwnedVault from "@/libs/findOwnedVault";
 import { NextResponse } from "next/server";
 
 interface Params {
@@ -18,6 +19,9 @@ export async function DELETE(req: Request, { params }: { params: Params }) {
 
     if (!secretKey)
       return NextResponse.json({ message: "Invalid Data" }, { status: 400 });
+
+    if (!(await findOwnedVault(params.vaultId, user.id)))
+      return NextResponse.json({ message: "Vault not found" }, { status: 404 });
 
     const correctKey = await bcrypt.compare(secretKey, user.secretKey!);
     if (!correctKey)
@@ -54,6 +58,9 @@ export async function PUT(req: Request, { params }: { params: Params }) {
     if (!vaultId || !secretId || !action || !secretKey)
       return NextResponse.json({ message: "Invalid Data" }, { status: 400 });
 
+    if (!(await findOwnedVault(vaultId, user.id)))
+      return NextResponse.json({ message: "Vault not found" }, { status: 404 });
+
     const secret = await prismadb.secret.findUnique({
       where: { id: secretId, vaultId },
     });
@@ -85,7 +92,7 @@ export async function PUT(req: Request, { params }: { params: Params }) {
       });
 
       return NextResponse.json({
-        message: "Secret successfully encrypted",
+        message: "It stays locked until you unlock it again.",
         secret: encryptSecret,
       });
     }
@@ -96,7 +103,7 @@ export async function PUT(req: Request, { params }: { params: Params }) {
     });
 
     return NextResponse.json({
-      message: "Secret successfully encrypted",
+      message: "It stays unlocked until you lock it.",
       secret: decryptedSecret,
     });
   } catch (error) {

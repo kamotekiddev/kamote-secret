@@ -1,0 +1,678 @@
+{
+  "schemaVersion": 2,
+  "generatedAt": "2026-12-16T08:04:03+00:00",
+  "title": "Design System: SecuKey Vault",
+  "extensions": {
+    "colorMeta": {
+      "graphite-ground": {
+        "role": "neutral",
+        "displayName": "Graphite Ground",
+        "canonical": "oklch(23.0% 0.008 264.4)",
+        "tonalRamp": [
+          "#1B1D21",
+          "#202328",
+          "#262A30",
+          "#2A2D33",
+          "#3A3E45",
+          "#878D96",
+          "#A0A5AD",
+          "#E6E8EB"
+        ]
+      },
+      "graphite-panel": {
+        "role": "neutral",
+        "displayName": "Graphite Panel",
+        "canonical": "oklch(25.5% 0.010 260.7)",
+        "tonalRamp": [
+          "#1B1D21",
+          "#202328",
+          "#262A30",
+          "#2A2D33",
+          "#3A3E45",
+          "#878D96",
+          "#A0A5AD",
+          "#E6E8EB"
+        ]
+      },
+      "graphite-hover": {
+        "role": "neutral",
+        "displayName": "Graphite Hover",
+        "canonical": "oklch(28.4% 0.012 258.4)",
+        "tonalRamp": [
+          "#1B1D21",
+          "#202328",
+          "#262A30",
+          "#2A2D33",
+          "#3A3E45",
+          "#878D96",
+          "#A0A5AD",
+          "#E6E8EB"
+        ]
+      },
+      "graphite-raised": {
+        "role": "neutral",
+        "displayName": "Graphite Raised",
+        "canonical": "oklch(29.7% 0.012 264.4)",
+        "tonalRamp": [
+          "#1B1D21",
+          "#202328",
+          "#262A30",
+          "#2A2D33",
+          "#3A3E45",
+          "#878D96",
+          "#A0A5AD",
+          "#E6E8EB"
+        ]
+      },
+      "graphite-raised-hover": {
+        "role": "neutral",
+        "displayName": "Raised Hover",
+        "canonical": "oklch(33.6% 0.013 261.7)",
+        "tonalRamp": [
+          "#1B1D21",
+          "#202328",
+          "#262A30",
+          "#2A2D33",
+          "#3A3E45",
+          "#878D96",
+          "#A0A5AD",
+          "#E6E8EB"
+        ]
+      },
+      "graphite-seam-row": {
+        "role": "neutral",
+        "displayName": "Row Seam",
+        "canonical": "oklch(28.0% 0.010 260.7)",
+        "tonalRamp": [
+          "#1B1D21",
+          "#202328",
+          "#262A30",
+          "#2A2D33",
+          "#3A3E45",
+          "#878D96",
+          "#A0A5AD",
+          "#E6E8EB"
+        ]
+      },
+      "graphite-seam": {
+        "role": "neutral",
+        "displayName": "Seam",
+        "canonical": "oklch(31.7% 0.011 264.4)",
+        "tonalRamp": [
+          "#1B1D21",
+          "#202328",
+          "#262A30",
+          "#2A2D33",
+          "#3A3E45",
+          "#878D96",
+          "#A0A5AD",
+          "#E6E8EB"
+        ]
+      },
+      "graphite-seam-strong": {
+        "role": "neutral",
+        "displayName": "Strong Seam",
+        "canonical": "oklch(36.3% 0.013 261.7)",
+        "tonalRamp": [
+          "#1B1D21",
+          "#202328",
+          "#262A30",
+          "#2A2D33",
+          "#3A3E45",
+          "#878D96",
+          "#A0A5AD",
+          "#E6E8EB"
+        ]
+      },
+      "graphite-seam-hover": {
+        "role": "neutral",
+        "displayName": "Seam Hover",
+        "canonical": "oklch(42.6% 0.015 259.8)",
+        "tonalRamp": [
+          "#1B1D21",
+          "#202328",
+          "#262A30",
+          "#2A2D33",
+          "#3A3E45",
+          "#878D96",
+          "#A0A5AD",
+          "#E6E8EB"
+        ]
+      },
+      "graphite-text": {
+        "role": "neutral",
+        "displayName": "Console White",
+        "canonical": "oklch(93.0% 0.005 258.3)",
+        "tonalRamp": [
+          "#1B1D21",
+          "#202328",
+          "#262A30",
+          "#2A2D33",
+          "#3A3E45",
+          "#878D96",
+          "#A0A5AD",
+          "#E6E8EB"
+        ]
+      },
+      "graphite-muted": {
+        "role": "neutral",
+        "displayName": "Console Grey",
+        "canonical": "oklch(72.0% 0.013 259.8)",
+        "tonalRamp": [
+          "#1B1D21",
+          "#202328",
+          "#262A30",
+          "#2A2D33",
+          "#3A3E45",
+          "#878D96",
+          "#A0A5AD",
+          "#E6E8EB"
+        ]
+      },
+      "graphite-faint": {
+        "role": "neutral",
+        "displayName": "Faint Grey",
+        "canonical": "oklch(64.1% 0.015 258.4)",
+        "tonalRamp": [
+          "#1B1D21",
+          "#202328",
+          "#262A30",
+          "#2A2D33",
+          "#3A3E45",
+          "#878D96",
+          "#A0A5AD",
+          "#E6E8EB"
+        ]
+      },
+      "sage-300": {
+        "role": "primary",
+        "displayName": "Pale Sage",
+        "tonalRamp": [
+          "#14261D",
+          "#28503E",
+          "#3A6F56",
+          "#4C8F6F",
+          "#62AE89",
+          "#7CC4A0",
+          "#B3E1C8",
+          "#EEF8F2"
+        ]
+      },
+      "sage-400": {
+        "role": "primary",
+        "displayName": "Console Sage",
+        "tonalRamp": [
+          "#14261D",
+          "#28503E",
+          "#3A6F56",
+          "#4C8F6F",
+          "#62AE89",
+          "#7CC4A0",
+          "#B3E1C8",
+          "#EEF8F2"
+        ]
+      },
+      "sage-500": {
+        "role": "primary",
+        "displayName": "Deep Sage",
+        "tonalRamp": [
+          "#14261D",
+          "#28503E",
+          "#3A6F56",
+          "#4C8F6F",
+          "#62AE89",
+          "#7CC4A0",
+          "#B3E1C8",
+          "#EEF8F2"
+        ]
+      },
+      "sage-800": {
+        "role": "primary",
+        "displayName": "Selection Sage",
+        "tonalRamp": [
+          "#14261D",
+          "#28503E",
+          "#3A6F56",
+          "#4C8F6F",
+          "#62AE89",
+          "#7CC4A0",
+          "#B3E1C8",
+          "#EEF8F2"
+        ]
+      },
+      "sage-900": {
+        "role": "primary",
+        "displayName": "Sage Ink",
+        "tonalRamp": [
+          "#14261D",
+          "#28503E",
+          "#3A6F56",
+          "#4C8F6F",
+          "#62AE89",
+          "#7CC4A0",
+          "#B3E1C8",
+          "#EEF8F2"
+        ]
+      },
+      "amber-300": {
+        "role": "secondary",
+        "displayName": "Pale Amber",
+        "canonical": "oklch(83.9% 0.094 72.8)",
+        "tonalRamp": [
+          "#130900",
+          "#362000",
+          "#5C3A00",
+          "#815819",
+          "#A5793E",
+          "#C99C61",
+          "#E9C28F",
+          "#FFEAC7"
+        ]
+      },
+      "amber-400": {
+        "role": "secondary",
+        "displayName": "Open Amber",
+        "canonical": "oklch(76.5% 0.125 70.3)",
+        "tonalRamp": [
+          "#160700",
+          "#3C1C00",
+          "#653400",
+          "#8D5100",
+          "#B17316",
+          "#D69643",
+          "#F5BD7A",
+          "#FFE7BA"
+        ]
+      },
+      "amber-border": {
+        "role": "secondary",
+        "displayName": "Amber Seam",
+        "canonical": "oklch(40.5% 0.054 76.0)",
+        "tonalRamp": [
+          "#100A04",
+          "#2E2312",
+          "#513E24",
+          "#735D3E",
+          "#957E5E",
+          "#B9A17F",
+          "#DBC6A8",
+          "#FBECD8"
+        ]
+      },
+      "amber-900": {
+        "role": "secondary",
+        "displayName": "Amber Well",
+        "canonical": "oklch(30.4% 0.039 76.5)",
+        "tonalRamp": [
+          "#0E0A05",
+          "#2C2418",
+          "#4D402D",
+          "#6E5F48",
+          "#908068",
+          "#B3A28A",
+          "#D6C7B2",
+          "#F8EDDE"
+        ]
+      },
+      "danger-300": {
+        "role": "tertiary",
+        "displayName": "Soft Red",
+        "canonical": "oklch(77.4% 0.100 14.9)",
+        "tonalRamp": [
+          "#170507",
+          "#3E171B",
+          "#692B33",
+          "#91474F",
+          "#B6686F",
+          "#DC8B91",
+          "#FBB3B7",
+          "#FFDFE2"
+        ]
+      },
+      "danger-400": {
+        "role": "tertiary",
+        "displayName": "Signal Red",
+        "canonical": "oklch(67.1% 0.145 17.0)",
+        "tonalRamp": [
+          "#1C0204",
+          "#470B15",
+          "#771928",
+          "#A33543",
+          "#CA5862",
+          "#F27C84",
+          "#FFA7AC",
+          "#FFD8DA"
+        ]
+      },
+      "danger-border": {
+        "role": "tertiary",
+        "displayName": "Red Seam",
+        "canonical": "oklch(39.8% 0.078 15.6)",
+        "tonalRamp": [
+          "#150607",
+          "#391B1D",
+          "#613236",
+          "#884E52",
+          "#AC6F73",
+          "#D29195",
+          "#F1B8BB",
+          "#FFE3E4"
+        ]
+      },
+      "danger-bg": {
+        "role": "tertiary",
+        "displayName": "Red Well",
+        "canonical": "oklch(25.3% 0.027 7.5)",
+        "tonalRamp": [
+          "#0F0A0A",
+          "#2D2223",
+          "#4E3D40",
+          "#705B5E",
+          "#927C7F",
+          "#B59EA2",
+          "#D7C3C6",
+          "#F9EAEC"
+        ]
+      },
+      "scrim": {
+        "role": "neutral",
+        "displayName": "Scrim",
+        "tonalRamp": [
+          "#1B1D21",
+          "#202328",
+          "#262A30",
+          "#2A2D33",
+          "#3A3E45",
+          "#878D96",
+          "#A0A5AD",
+          "#E6E8EB"
+        ]
+      }
+    },
+    "typographyMeta": {
+      "headline": {
+        "displayName": "Headline",
+        "purpose": "Open secret name and form headings; 24px on a phone, 22px on auth."
+      },
+      "title": {
+        "displayName": "Title",
+        "purpose": "Vault name in the list header, empty-state titles; dialog headers at 18px."
+      },
+      "body": {
+        "displayName": "Body",
+        "purpose": "Row labels, button text, dialog copy. Tabular figures on."
+      },
+      "body-sm": {
+        "displayName": "Body Small",
+        "purpose": "Metadata, helper text, form labels, explanatory notes."
+      },
+      "label": {
+        "displayName": "List Label",
+        "purpose": "Uppercase list-section label beside a mono count. Never an eyebrow above a headline."
+      },
+      "button": {
+        "displayName": "Button",
+        "purpose": "Button text; 13px on small buttons, weight 600 on primary and solid danger."
+      },
+      "value": {
+        "displayName": "Value",
+        "purpose": "Unlocked field values (18px on a phone); breaks anywhere."
+      },
+      "field-key": {
+        "displayName": "Field Key",
+        "purpose": "Uppercase field names beside values."
+      },
+      "meta": {
+        "displayName": "Meta",
+        "purpose": "Counts and 'N fields · date' lines."
+      },
+      "pill": {
+        "displayName": "Pill",
+        "purpose": "The lowercase words 'locked' / 'unlocked'."
+      }
+    },
+    "shadows": [
+      {
+        "name": "dialog",
+        "value": "0 24px 48px -16px rgba(0,0,0,.6)",
+        "purpose": "Modal dialogs only, over the scrim."
+      },
+      {
+        "name": "menu",
+        "value": "0 16px 32px -12px rgba(0,0,0,.6)",
+        "purpose": "Dropdown menus."
+      },
+      {
+        "name": "amber-arrival-ring",
+        "value": "0 0 0 3px rgba(229,164,82,.25)",
+        "purpose": "Start frame of the amber arrival; fades to none."
+      },
+      {
+        "name": "focus-ring",
+        "value": "0 0 0 2px #7CC4A0",
+        "purpose": "Theme outline shadow; controls render focus as a 2px sage outline at 2px offset (red on danger buttons)."
+      },
+      {
+        "name": "input-focus",
+        "value": "0 0 0 1px #7CC4A0",
+        "purpose": "Focused input, with a sage border."
+      },
+      {
+        "name": "input-invalid",
+        "value": "0 0 0 1px #E06C75",
+        "purpose": "Invalid input, with a red border."
+      }
+    ],
+    "motion": [
+      {
+        "name": "amber-arrive",
+        "value": "480ms cubic-bezier(0.16, 1, 0.3, 1)",
+        "purpose": "One-shot animation when a secret unlocks: lock pill and vault dot start bright amber with a 3px ring and settle. Off under prefers-reduced-motion."
+      },
+      {
+        "name": "row-hover",
+        "value": "background-color 120ms ease-out",
+        "purpose": "Hover and selection fill on vault rows, secret rows and the account button."
+      },
+      {
+        "name": "reduced-motion",
+        "value": "animation-duration: 1ms; transition-duration: 1ms",
+        "purpose": "Global rule under prefers-reduced-motion: reduce."
+      }
+    ],
+    "breakpoints": [
+      {
+        "name": "sm",
+        "value": "480px"
+      },
+      {
+        "name": "md",
+        "value": "768px",
+        "purpose": "Vault rail appears beside the work column; below it, one panel at a time."
+      },
+      {
+        "name": "lg",
+        "value": "992px",
+        "purpose": "Secret list (380px) and detail both stay up: three panels."
+      }
+    ],
+    "layout": [
+      {
+        "name": "vault-rail",
+        "value": "240px",
+        "purpose": "Left panel from 768px."
+      },
+      {
+        "name": "secret-list",
+        "value": "380px",
+        "purpose": "Middle panel from 992px."
+      },
+      {
+        "name": "detail-max",
+        "value": "800px",
+        "purpose": "Detail content cap, 32px gutters (16px on a phone)."
+      },
+      {
+        "name": "panel-header",
+        "value": "56px",
+        "purpose": "Every panel's header height."
+      },
+      {
+        "name": "auth-panel",
+        "value": "400px",
+        "purpose": "Sign-in and sign-up panel width."
+      }
+    ]
+  },
+  "components": [
+    {
+      "name": "Primary Button",
+      "kind": "button",
+      "refersTo": "button-primary",
+      "description": "The one filled sage action per view: Unlock/Lock secret, Save secret, dialog confirms.",
+      "html": "<button class=\"ds-btn-primary\">Unlock secret</button>",
+      "css": ".ds-btn-primary { font-family: 'Geist', system-ui, sans-serif; font-size: 14px; font-weight: 500; height: 40px; padding: 0 16px; border-radius: 6px; cursor: pointer; display: inline-flex; align-items: center; gap: 8px; transition: background-color 120ms ease-out, color 120ms ease-out; background: #7CC4A0; color: #14261D; font-weight: 600; border: none; } .ds-btn-primary:hover { background: #97D4B3; } .ds-btn-primary:active { background: #62AE89; } .ds-btn-primary:focus-visible { outline: 2px solid #7CC4A0; outline-offset: 2px; }"
+    },
+    {
+      "name": "Secondary Button",
+      "kind": "button",
+      "refersTo": "button-secondary",
+      "description": "Default button: raised graphite with a strong seam. Cancel, Copy, New secret, Continue with Google.",
+      "html": "<button class=\"ds-btn-secondary\"><span style=\"color:#7CC4A0;display:inline-flex\"><svg width=\"15\" height=\"15\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\"><line x1=\"12\" y1=\"5\" x2=\"12\" y2=\"19\"/><line x1=\"5\" y1=\"12\" x2=\"19\" y2=\"12\"/></svg></span>New secret</button>",
+      "css": ".ds-btn-secondary { font-family: 'Geist', system-ui, sans-serif; font-size: 14px; font-weight: 500; height: 40px; padding: 0 16px; border-radius: 6px; cursor: pointer; display: inline-flex; align-items: center; gap: 8px; transition: background-color 120ms ease-out, color 120ms ease-out; background: #2A2D33; color: #E6E8EB; border: 1px solid #3A3E45; height: 32px; padding: 0 12px; font-size: 13px; } .ds-btn-secondary:hover { background: #33373E; } .ds-btn-secondary:active { background: #2F3238; } .ds-btn-secondary:focus-visible { outline: 2px solid #7CC4A0; outline-offset: 2px; }"
+    },
+    {
+      "name": "Create Action",
+      "kind": "button",
+      "refersTo": "button-create",
+      "description": "Ghost button with sage text and a plus: New vault, Add field.",
+      "html": "<button class=\"ds-btn-create\"><svg width=\"15\" height=\"15\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\"><line x1=\"12\" y1=\"5\" x2=\"12\" y2=\"19\"/><line x1=\"5\" y1=\"12\" x2=\"19\" y2=\"12\"/></svg>New vault</button>",
+      "css": ".ds-btn-create { font-family: 'Geist', system-ui, sans-serif; font-size: 14px; font-weight: 500; height: 40px; padding: 0 16px; border-radius: 6px; cursor: pointer; display: inline-flex; align-items: center; gap: 8px; transition: background-color 120ms ease-out, color 120ms ease-out; background: transparent; color: #7CC4A0; border: none; padding: 0 8px; width: 224px; justify-content: flex-start; font-size: 13px; } .ds-btn-create:hover { background: #262A30; color: #97D4B3; } .ds-btn-create:active { background: #2A2D33; } .ds-btn-create:focus-visible { outline: 2px solid #7CC4A0; outline-offset: 2px; }"
+    },
+    {
+      "name": "Danger Zone",
+      "kind": "custom",
+      "refersTo": "button-danger",
+      "description": "Seam-separated block at the bottom of the detail panel; the only place an outline delete lives.",
+      "html": "<div class=\"ds-danger-zone\"><div><div class=\"ds-danger-title\">Delete this secret</div><div class=\"ds-danger-copy\">This can’t be undone. You’ll confirm with your secret phrase.</div></div><button class=\"ds-btn-danger\">Delete secret</button></div>",
+      "css": ".ds-danger-zone { display: flex; justify-content: space-between; align-items: center; gap: 12px; border-top: 1px solid #2F3238; font-family: 'Geist', system-ui, sans-serif; background: #1B1D21; padding: 20px 16px 16px; } .ds-danger-title { font-size: 14px; font-weight: 500; color: #E6E8EB; } .ds-danger-copy { font-size: 13px; color: #A0A5AD; margin-top: 2px; } .ds-btn-danger { font-family: 'Geist', system-ui, sans-serif; font-size: 14px; font-weight: 500; height: 40px; padding: 0 16px; border-radius: 6px; cursor: pointer; display: inline-flex; align-items: center; gap: 8px; transition: background-color 120ms ease-out, color 120ms ease-out; height: 32px; padding: 0 12px; font-size: 13px; background: transparent; color: #EE9BA1; border: 1px solid #6B3439; flex: none; } .ds-btn-danger:hover { background: #2E1D20; } .ds-btn-danger:focus-visible { outline: 2px solid #E06C75; outline-offset: 2px; background: #2E1D20; }"
+    },
+    {
+      "name": "Danger Confirm Button",
+      "kind": "button",
+      "refersTo": "button-danger-solid",
+      "description": "Solid red confirm; appears only inside a delete dialog.",
+      "html": "<button class=\"ds-btn-danger-solid\">Delete secret</button>",
+      "css": ".ds-btn-danger-solid { font-family: 'Geist', system-ui, sans-serif; font-size: 14px; font-weight: 500; height: 40px; padding: 0 16px; border-radius: 6px; cursor: pointer; display: inline-flex; align-items: center; gap: 8px; transition: background-color 120ms ease-out, color 120ms ease-out; background: #E06C75; color: #1B1D21; font-weight: 600; border: none; } .ds-btn-danger-solid:hover { background: #EE9BA1; } .ds-btn-danger-solid:focus-visible { outline: 2px solid #7CC4A0; outline-offset: 2px; }"
+    },
+    {
+      "name": "Text Input",
+      "kind": "input",
+      "refersTo": "input",
+      "description": "Inputs sink to the ground tier; label above, sage border and 1px ring on focus, red when invalid.",
+      "html": "<label class=\"ds-field\"><span class=\"ds-field-label\">Secret phrase</span><input class=\"ds-input\" type=\"password\" placeholder=\"At least 8 characters\"></label>",
+      "css": ".ds-field { display: flex; flex-direction: column; gap: 6px; font-family: 'Geist', system-ui, sans-serif; width: 320px; } .ds-field-label { font-size: 13px; font-weight: 500; color: #A0A5AD; } .ds-input { height: 40px; padding: 0 12px; background: #1B1D21; color: #E6E8EB; border: 1px solid #3A3E45; border-radius: 6px; font-family: inherit; font-size: 14px; transition: border-color 120ms ease-out; } .ds-input::placeholder { color: #878D96; } .ds-input:hover { border-color: #4A4F57; } .ds-input:focus-visible { outline: none; border-color: #7CC4A0; box-shadow: 0 0 0 1px #7CC4A0; } .ds-input[aria-invalid=\"true\"] { border-color: #E06C75; box-shadow: 0 0 0 1px #E06C75; }"
+    },
+    {
+      "name": "Lock Pill",
+      "kind": "chip",
+      "refersTo": "lock-pill-unlocked",
+      "description": "Lock state in words. Unlocked arrives with a 480ms amber ring, then holds until locked.",
+      "html": "<span class=\"ds-pill\">locked</span> <span class=\"ds-pill ds-pill-unlocked\">unlocked</span>",
+      "css": ".ds-pill { display: inline-flex; align-items: center; height: 22px; padding: 0 8px; border-radius: 4px; border: 1px solid #3A3E45; background: transparent; color: #A0A5AD; font-family: 'Geist Mono', ui-monospace, monospace; font-size: 11px; font-weight: 500; } .ds-pill-unlocked { border-color: #5A4526; background: #3A2C17; color: #E5A452; animation: ds-amber-arrive 480ms cubic-bezier(0.16, 1, 0.3, 1); } @keyframes ds-amber-arrive { from { background-color: rgba(229, 164, 82, 0.55); box-shadow: 0 0 0 3px rgba(229, 164, 82, 0.25); } to { box-shadow: 0 0 0 0 rgba(229, 164, 82, 0); } } @media (prefers-reduced-motion: reduce) { .ds-pill-unlocked { animation: none; } }"
+    },
+    {
+      "name": "Panel Header",
+      "kind": "nav",
+      "refersTo": "panel-header",
+      "description": "56px header that opens every panel: title left, actions right, seam below.",
+      "html": "<div class=\"ds-panel-header\"><span class=\"ds-panel-title\">Personal</span><button class=\"ds-ph-btn\"><span style=\"color:#7CC4A0;display:inline-flex\"><svg width=\"15\" height=\"15\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\"><line x1=\"12\" y1=\"5\" x2=\"12\" y2=\"19\"/><line x1=\"5\" y1=\"12\" x2=\"19\" y2=\"12\"/></svg></span>New secret</button><button class=\"ds-ph-icon\" aria-label=\"Vault actions\"><svg width=\"16\" height=\"16\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\"><circle cx=\"12\" cy=\"12\" r=\"1\"/><circle cx=\"19\" cy=\"12\" r=\"1\"/><circle cx=\"5\" cy=\"12\" r=\"1\"/></svg></button></div>",
+      "css": ".ds-panel-header { display: flex; align-items: center; gap: 8px; height: 56px; padding: 0 16px; background: #202328; border-bottom: 1px solid #2F3238; font-family: 'Geist', system-ui, sans-serif; width: 380px; } .ds-panel-title { flex: 1; font-size: 16px; font-weight: 600; color: #E6E8EB; } .ds-ph-btn { display: inline-flex; align-items: center; gap: 6px; height: 32px; padding: 0 12px; font-family: inherit; font-size: 13px; font-weight: 500; background: #2A2D33; color: #E6E8EB; border: 1px solid #3A3E45; border-radius: 6px; cursor: pointer; } .ds-ph-btn:hover { background: #33373E; } .ds-ph-icon { display: inline-flex; align-items: center; justify-content: center; width: 32px; height: 32px; background: transparent; color: #A0A5AD; border: none; border-radius: 6px; cursor: pointer; } .ds-ph-icon:hover { background: #262A30; color: #E6E8EB; } .ds-ph-btn:focus-visible, .ds-ph-icon:focus-visible { outline: 2px solid #7CC4A0; outline-offset: 2px; }"
+    },
+    {
+      "name": "Field Row",
+      "kind": "card",
+      "refersTo": "field-row",
+      "description": "An unlocked field: mono uppercase key, mono value, secondary Copy.",
+      "html": "<div class=\"ds-field-row\"><span class=\"ds-field-key\">Password</span><span class=\"ds-field-value\">correct-horse-battery</span><button class=\"ds-copy\"><svg width=\"14\" height=\"14\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\"><rect x=\"9\" y=\"9\" width=\"13\" height=\"13\" rx=\"2\"/><path d=\"M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1\"/></svg>Copy</button></div>",
+      "css": ".ds-field-row { display: grid; grid-template-columns: 160px 1fr auto; align-items: center; column-gap: 16px; min-height: 56px; padding: 12px 16px; background: #2A2D33; border: 1px solid #3A3E45; border-radius: 6px; width: 640px; } .ds-field-key { font-family: 'Geist Mono', ui-monospace, monospace; font-size: 11px; letter-spacing: 0.06em; text-transform: uppercase; color: #A0A5AD; } .ds-field-value { font-family: 'Geist Mono', ui-monospace, monospace; font-size: 17px; font-weight: 500; color: #E6E8EB; word-break: break-all; } .ds-copy { display: inline-flex; align-items: center; justify-content: center; gap: 6px; min-width: 84px; height: 32px; padding: 0 12px; font-family: 'Geist', system-ui, sans-serif; font-size: 13px; font-weight: 500; background: #2A2D33; color: #E6E8EB; border: 1px solid #3A3E45; border-radius: 6px; cursor: pointer; } .ds-copy:hover { background: #33373E; } .ds-copy:active { color: #7CC4A0; } .ds-copy:focus-visible { outline: 2px solid #7CC4A0; outline-offset: 2px; }"
+    },
+    {
+      "name": "Vault Row",
+      "kind": "nav",
+      "refersTo": "vault-row",
+      "description": "Rail row: name, amber dot when a secret is unlocked, mono count; selected is raised, not coloured.",
+      "html": "<ul class=\"ds-vault-list\"><li><a class=\"ds-vault-row\" aria-current=\"page\" href=\"#\">Personal<span class=\"ds-vault-dot\" title=\"1 unlocked\"></span><span class=\"ds-vault-count\">12</span></a></li><li><a class=\"ds-vault-row\" href=\"#\">Work<span class=\"ds-vault-count\">4</span></a></li></ul>",
+      "css": ".ds-vault-list { list-style: none; margin: 0; padding: 8px; width: 224px; background: #202328; font-family: 'Geist', system-ui, sans-serif; display: flex; flex-direction: column; gap: 2px; } .ds-vault-row { display: flex; align-items: center; gap: 10px; height: 40px; padding: 0 8px; border-radius: 6px; font-size: 14px; color: #C4C8CF; text-decoration: none; transition: background-color 120ms ease-out; } .ds-vault-row > :first-child { flex: 1; } .ds-vault-row:hover { background: #262A30; color: #E6E8EB; } .ds-vault-row[aria-current=\"page\"] { background: #2A2D33; color: #E6E8EB; font-weight: 600; } .ds-vault-row:focus-visible { outline: 2px solid #7CC4A0; outline-offset: 2px; } .ds-vault-dot { width: 7px; height: 7px; border-radius: 9999px; background: #E5A452; margin-left: auto; flex: none; } .ds-vault-count { font-family: 'Geist Mono', ui-monospace, monospace; font-size: 12px; font-weight: 400; color: #A0A5AD; min-width: 2ch; text-align: right; margin-left: auto; } .ds-vault-dot + .ds-vault-count { margin-left: 0; } .ds-vault-row[aria-current=\"page\"] .ds-vault-count { color: #E6E8EB; }"
+    }
+  ],
+  "narrative": {
+    "northStar": "Graphite Console",
+    "overview": "SecuKey Vault is a working surface, not a showroom. Persistent panels sit side by side on a graphite ground, divided by hairline seams rather than lifted by shadow, so the whole structure of a lookup (vault, secret, fields) stays visible at once. The interface is dark-first and quiet; colour is spent only where it means something. The brightest thing on screen is the open secret's value, set in mono on a raised field row with its Copy button beside it.\n\nThree colours carry meaning and nothing else. Sage is the one action voice: at most one filled primary on a view, create actions, links and focus. Amber means a secret is open, and it holds on every unlocked secret, and on its vault in the rail, until the user locks it again. Red means irreversible, and destructive actions sit alone, behind a seam at the bottom of the detail panel or below a divider in an overflow menu, never beside the primary. The world deliberately refuses the category default of a white list with a blue primary and padlock icons: lock state is spoken in words, in a small mono pill.\n\nDensity is console-like but not cramped: 40px rows in the rail, 64px rows in the secret list, 56px panel headers and field rows, 16px gutters inside panels and 32px in the detail work area. Motion is almost absent; there is one authored moment, the amber arrival when a secret unlocks.",
+    "keyCharacteristics": [
+      "Graphite ground with panel and raised tiers, separated by 1px seams instead of shadows.",
+      "One sage accent; at most one filled primary button per view.",
+      "Amber is state, not decoration: it marks unlocked and holds until locked.",
+      "Red is isolated: a seam-separated danger zone, outline until confirmed.",
+      "Geist for interface text, Geist Mono for values, counts and field keys.",
+      "Three persistent panels on desktop that collapse to one panel at a time on a phone."
+    ],
+    "rules": [
+      {
+        "name": "The One Voice Rule",
+        "body": "Sage is the only action colour, and a view has at most one filled sage button; idle and empty panels may have none. Every other action is a secondary (raised, bordered), ghost, or sage-text create action.",
+        "section": "colors"
+      },
+      {
+        "name": "The Amber Holds Rule",
+        "body": "Amber means a secret is unlocked. It appears on the secret's pill, on its vault's dot and in the list count, and it stays until the user locks the secret. Outside unlocked state, amber appears only in the one-time \"can't be changed or recovered\" callout when setting the phrase, never as decoration and never on a button.",
+        "section": "colors"
+      },
+      {
+        "name": "The Red Is Final Rule",
+        "body": "Red appears only on destructive actions and on validation errors. A destructive action is never filled red until the confirmation dialog; before that it is an outline or a red menu item.",
+        "section": "colors"
+      },
+      {
+        "name": "The Neutral Selection Rule",
+        "body": "Selection is shown in graphite, not colour: a selected vault or secret row is Graphite Raised with heavier text. Sage is not a selection colour.",
+        "section": "colors"
+      },
+      {
+        "name": "The Copyable Is Mono Rule",
+        "body": "Anything the user copies, counts or matches character by character (values, field keys, counts, lock state) is set in Geist Mono. Everything the user reads as language is Geist.",
+        "section": "typography"
+      },
+      {
+        "name": "The Words Not Padlocks Rule",
+        "body": "Lock state is written as a word in a mono pill, never shown as a padlock glyph.",
+        "section": "typography"
+      },
+      {
+        "name": "The Seams Not Shadows Rule",
+        "body": "Anything that sits in the page is separated by a 1px seam and a tonal step, never a shadow. Only floating layers (dialogs, menus) cast one.",
+        "section": "elevation"
+      }
+    ],
+    "dos": [
+      "Do keep at most one filled sage button per view; make every other action secondary, ghost or a sage-text create action.",
+      "Do show unlocked state in amber everywhere it applies (pill, vault dot, list count) and keep it until the user locks the secret.",
+      "Do separate panels and rows with 1px seams (#2F3238, #26292E between list rows) and tonal steps; reserve shadows for dialogs and menus.",
+      "Do set values, field keys, counts and lock state in Geist Mono; field keys in 11px uppercase at 0.06em.",
+      "Do put destructive actions in a seam-separated danger zone or below a divider in an overflow menu, as an outline or red text, and confirm them with the secret phrase in a dialog.",
+      "Do start every panel with a 56px header and a seam below it.",
+      "Do collapse to one panel at a time below 768px, with back navigation at each step.",
+      "Do honour `prefers-reduced-motion` on any new animation, as the lock pill does."
+    ],
+    "donts": [
+      "Don't use amber for decoration, emphasis or buttons; outside unlocked state it appears only in the phrase-setup caution.",
+      "Don't place a destructive button beside the primary action or fill it red before the confirmation dialog.",
+      "Don't mark selection with sage; selected rows are Graphite Raised.",
+      "Don't add shadows to panels, rows or field rows.",
+      "Don't show a padlock icon for lock state; say \"locked\" or \"unlocked\".",
+      "Don't render any part of a secret's fields while it is locked.",
+      "Don't use the uppercase list label as an eyebrow above a headline.",
+      "Don't fall back to a white list with a blue primary; the ground is graphite and the accent is sage."
+    ]
+  }
+}

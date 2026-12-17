@@ -4,62 +4,66 @@ import { isAxiosError } from "axios";
 import { useParams, useRouter } from "next/navigation";
 import {
   Button,
-  HStack,
   Modal,
   ModalBody,
   ModalContent,
   ModalFooter,
   ModalHeader,
   ModalOverlay,
+  Text,
   useToast,
 } from "@/components/chakra-components";
 
 import useDeleteVaultModal from "@/hooks/useDeleteVaultModal";
 import useDeleteVault from "@/hooks/useDeleteVault";
+import useFetchVaultById from "@/hooks/useFetchVaultById";
 
 const DeleteVaultModal = () => {
   const toast = useToast();
   const router = useRouter();
   const { vaultId } = useParams();
+  const { data: vault } = useFetchVaultById(vaultId as string);
 
-  const deleteChanelModal = useDeleteVaultModal();
-  const { mutateAsync: deleteChannel, isLoading } = useDeleteVault();
+  const deleteVaultModal = useDeleteVaultModal();
+  const { mutateAsync: deleteVault, isLoading } = useDeleteVault();
 
-  const handleClose = () => !isLoading && deleteChanelModal.onClose();
+  const handleClose = () => !isLoading && deleteVaultModal.onClose();
 
   const handleDelete = async () => {
     try {
-      const { data } = await deleteChannel(vaultId as string);
-      toast({
-        title: "Success",
-        description: data.message,
-        status: "success",
-      });
-      handleClose();
+      const { data } = await deleteVault(vaultId as string);
+      toast({ title: "Vault deleted", description: data.message, status: "success" });
+      deleteVaultModal.onClose();
       router.replace("/vaults");
     } catch (error) {
       if (isAxiosError<{ message: string }>(error))
-        toast({ title: "Error", description: error.response?.data.message });
+        toast({
+          title: "Couldn't delete the vault",
+          description: error.response?.data.message || "Please try again later.",
+          status: "error",
+        });
     }
   };
 
+  const count = vault?.secrets?.length ?? 0;
+
   return (
-    <Modal {...deleteChanelModal} isCentered>
+    <Modal isOpen={deleteVaultModal.isOpen} onClose={handleClose} isCentered size="sm">
       <ModalOverlay />
       <ModalContent>
-        <ModalHeader>Delete Vault</ModalHeader>
-        <ModalBody>Are you sure, you want to delete this vault?</ModalBody>
+        <ModalHeader>Delete &ldquo;{vault?.name}&rdquo;?</ModalHeader>
+        <ModalBody>
+          <Text fontSize="sm" color="graphite.muted">
+            {count > 0
+              ? `This vault holds ${count} ${count === 1 ? "secret" : "secrets"}. Deleting it can't be undone.`
+              : "Deleting this vault can't be undone."}
+          </Text>
+        </ModalBody>
         <ModalFooter>
-          <HStack>
-            <Button onClick={deleteChanelModal.onClose}>Close</Button>
-            <Button
-              isLoading={isLoading}
-              colorScheme="red"
-              onClick={handleDelete}
-            >
-              Delete
-            </Button>
-          </HStack>
+          <Button onClick={handleClose}>Cancel</Button>
+          <Button isLoading={isLoading} variant="dangerSolid" onClick={handleDelete}>
+            Delete vault
+          </Button>
         </ModalFooter>
       </ModalContent>
     </Modal>

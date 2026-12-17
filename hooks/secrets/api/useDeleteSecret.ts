@@ -26,6 +26,7 @@ const useDeleteSecret = () => {
       onSuccess: () => {
         queryClient.invalidateQueries({ queryKey: ["secrets"] });
         queryClient.invalidateQueries({ queryKey: ["vault"] });
+        queryClient.invalidateQueries({ queryKey: ["vaults"] });
       },
     }
   );

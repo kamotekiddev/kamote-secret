@@ -15,6 +15,8 @@ const useFetchVaultById = (id: string) =>
     queryKey: ["vault", id],
     queryFn: () => axios.get(`/api/vaults/${id}`),
     select: (response) => response.data,
+    enabled: !!id,
+    retry: (failures, error) => error.response?.status !== 404 && failures < 3,
   });
 
 export default useFetchVaultById;

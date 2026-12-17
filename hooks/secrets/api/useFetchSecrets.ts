@@ -12,6 +12,8 @@ const useFetchSecrets = (vaultId: string) =>
     queryFn: () => axios.get(`/api/vaults/${vaultId}/secrets`),
     select: (response) => response.data,
     enabled: !!vaultId,
+    // A missing vault won't appear on retry; other failures get the usual 3 tries.
+    retry: (failures, error) => error.response?.status !== 404 && failures < 3,
   });
 
 export default useFetchSecrets;

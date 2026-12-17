@@ -55,6 +55,7 @@ export async function GET() {
     const channels = await prismadb.vault.findMany({
       where: { userId: user.id },
       orderBy: { createdAt: "desc" },
+      include: { secrets: { select: { isDecrypted: true } } },
     });
     return NextResponse.json(channels);
   } catch (error) {

@@ -23,7 +23,10 @@ const useEncryptOrDecryptSecret = () => {
     ({ vaultId, secretId, ...data }) =>
       axios.put(`/api/vaults/${vaultId}/secrets/${secretId}`, data),
     {
-      onSuccess: () => queryClient.invalidateQueries({ queryKey: ["secrets"] }),
+      onSuccess: () => {
+        queryClient.invalidateQueries({ queryKey: ["secrets"] });
+        queryClient.invalidateQueries({ queryKey: ["vaults"] });
+      },
     }
   );
 };

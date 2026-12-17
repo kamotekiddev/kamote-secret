@@ -1,28 +1,33 @@
 import { forwardRef } from "react";
 import {
   FormControl,
+  FormErrorMessage,
   FormHelperText,
   FormLabel,
   Textarea,
   TextareaProps,
-} from "@chakra-ui/react";
+} from "@/components/chakra-components";
 
 interface Props extends TextareaProps {
   label: string;
   error?: string;
+  description?: string;
   isRequired?: boolean;
 }
 
-const FormTextArea = forwardRef(
-  ({ label, error, isRequired, ...props }: Props, ref) => {
+const FormTextArea = forwardRef<HTMLTextAreaElement, Props>(
+  ({ label, error, description, isRequired, ...props }, ref) => {
     return (
-      <FormControl isRequired={isRequired}>
+      <FormControl isRequired={isRequired} isInvalid={!!error}>
         <FormLabel>{label}</FormLabel>
         <Textarea {...props} ref={ref} />
-        {!!error && <FormHelperText color="red.500">{error}</FormHelperText>}
+        {description && !error && <FormHelperText>{description}</FormHelperText>}
+        <FormErrorMessage>{error}</FormErrorMessage>
       </FormControl>
     );
   }
 );
+
+FormTextArea.displayName = "FormTextArea";
 
 export default FormTextArea;
