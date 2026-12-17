@@ -92,7 +92,7 @@ export async function PUT(req: Request, { params }: { params: Params }) {
       });
 
       return NextResponse.json({
-        message: "Secret successfully encrypted",
+        message: "It stays locked until you unlock it again.",
         secret: encryptSecret,
       });
     }
@@ -103,7 +103,7 @@ export async function PUT(req: Request, { params }: { params: Params }) {
     });
 
     return NextResponse.json({
-      message: "Secret successfully encrypted",
+      message: "It stays unlocked until you lock it.",
       secret: decryptedSecret,
     });
   } catch (error) {
