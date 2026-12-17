@@ -1,10 +1,10 @@
-import { Center } from "@/components/chakra-components";
 import SignUpForm from "./SignUpForm";
+import AuthLayout from "@/components/layouts/AuthLayout";
 
 export default function SignUp() {
   return (
-    <Center h="100vh">
+    <AuthLayout>
       <SignUpForm />
-    </Center>
+    </AuthLayout>
   );
 }

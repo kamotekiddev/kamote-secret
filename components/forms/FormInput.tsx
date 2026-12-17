@@ -1,6 +1,7 @@
 import { forwardRef } from "react";
 import {
   FormControl,
+  FormErrorMessage,
   FormHelperText,
   FormLabel,
   Input,
@@ -14,16 +15,19 @@ interface Props extends InputProps {
   description?: string;
 }
 
-const FormInput = forwardRef(
-  ({ isRequired, label, error, ...props }: Props, ref) => {
+const FormInput = forwardRef<HTMLInputElement, Props>(
+  ({ isRequired, label, error, description, ...props }, ref) => {
     return (
-      <FormControl isRequired={isRequired}>
+      <FormControl isRequired={isRequired} isInvalid={!!error}>
         <FormLabel>{label}</FormLabel>
         <Input {...props} ref={ref} />
-        {!!error && <FormHelperText color="red.500">{error}</FormHelperText>}
+        {description && !error && <FormHelperText>{description}</FormHelperText>}
+        <FormErrorMessage>{error}</FormErrorMessage>
       </FormControl>
     );
   }
 );
+
+FormInput.displayName = "FormInput";
 
 export default FormInput;
