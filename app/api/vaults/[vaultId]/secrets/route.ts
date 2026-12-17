@@ -2,6 +2,7 @@ import CryptoJS from "crypto-js";
 import { NextResponse } from "next/server";
 import prismadb from "@/libs/prismadb";
 import getCurrentUser from "@/libs/getCurrentUser";
+import findOwnedVault from "@/libs/findOwnedVault";
 
 interface Params {
   vaultId: string;
@@ -63,6 +64,9 @@ export async function POST(req: Request, { params }: { params: Params }) {
         { message: "Please setup a secret key first" },
         { status: 401 }
       );
+
+    if (!(await findOwnedVault(params.vaultId, user.id)))
+      return NextResponse.json({ message: "Vault not found" }, { status: 404 });
 
     const existingSecret = await prismadb.secret.findFirst({
       where: { vaultId: params.vaultId, label },
