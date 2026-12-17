@@ -6,11 +6,6 @@ import { zodResolver } from "@hookform/resolvers/zod";
 import { useForm } from "react-hook-form";
 import {
   Button,
-  FormControl,
-  FormHelperText,
-  FormLabel,
-  HStack,
-  Input,
   Modal,
   ModalBody,
   ModalContent,
@@ -19,11 +14,12 @@ import {
   ModalOverlay,
   useToast,
 } from "@/components/chakra-components";
+import FormInput from "../forms/FormInput";
 import useCreateVaultModal from "@/hooks/useCreateVaultModal";
 import useCreateVault from "@/hooks/useCreateVault";
 
 const formSchema = z.object({
-  name: z.string().nonempty(),
+  name: z.string().trim().min(1, { message: "Give the vault a name" }),
 });
 
 const defaultValues: z.infer<typeof formSchema> = { name: "" };
@@ -31,7 +27,7 @@ const defaultValues: z.infer<typeof formSchema> = { name: "" };
 const CreateVaultModal = () => {
   const toast = useToast();
   const { isOpen, onClose } = useCreateVaultModal();
-  const { mutateAsync: createChannel, isLoading } = useCreateVault();
+  const { mutateAsync: createVault, isLoading } = useCreateVault();
 
   const {
     handleSubmit,
@@ -50,47 +46,39 @@ const CreateVaultModal = () => {
 
   const onSubmit = async (values: z.infer<typeof formSchema>) => {
     try {
-      const { data } = await createChannel(values);
-      toast({ title: "Success", description: data.message, status: "success" });
+      const { data } = await createVault(values);
+      toast({ title: "Vault created", description: data.message, status: "success" });
       handleClose();
     } catch (error) {
       if (isAxiosError<{ message: string }>(error))
         toast({
-          title: "Error",
-          description: error.response?.data.message,
+          title: "Couldn't create the vault",
+          description: error.response?.data.message || "Please try again.",
           status: "error",
         });
     }
   };
 
   return (
-    <Modal isOpen={isOpen} onClose={handleClose} isCentered>
+    <Modal isOpen={isOpen} onClose={handleClose} isCentered size="sm">
       <ModalOverlay />
-      <ModalContent as="form" onSubmit={handleSubmit(onSubmit)}>
-        <ModalHeader>New Secret Vault</ModalHeader>
+      <ModalContent as="form" onSubmit={handleSubmit(onSubmit)} noValidate>
+        <ModalHeader>New vault</ModalHeader>
         <ModalBody>
-          <FormControl>
-            <FormLabel>Name</FormLabel>
-            <Input {...register("name")} />
-            <FormHelperText color="red.500">
-              {errors.name?.message}
-            </FormHelperText>
-          </FormControl>
+          <FormInput
+            label="Name"
+            placeholder="e.g. Personal"
+            autoComplete="off"
+            autoFocus
+            {...register("name")}
+            error={errors.name?.message}
+          />
         </ModalBody>
         <ModalFooter>
-          <HStack>
-            <Button variant="outline" onClick={handleClose}>
-              Close
-            </Button>
-            <Button
-              isLoading={isLoading}
-              variant="solid"
-              type="submit"
-              colorScheme="teal"
-            >
-              Create
-            </Button>
-          </HStack>
+          <Button onClick={handleClose}>Cancel</Button>
+          <Button isLoading={isLoading} variant="primary" type="submit">
+            Create vault
+          </Button>
         </ModalFooter>
       </ModalContent>
     </Modal>
