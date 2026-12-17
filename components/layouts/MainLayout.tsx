@@ -1,12 +1,16 @@
 import { ReactNode } from "react";
-import { Grid } from "@/components/chakra-components";
+import { Box } from "@/components/chakra-components";
 
 interface Props {
   children: ReactNode;
 }
 
 const MainLayout = ({ children }: Props) => {
-  return <Grid h="100vh">{children}</Grid>;
+  return (
+    <Box h="100dvh" overflow="hidden" display="grid">
+      {children}
+    </Box>
+  );
 };
 
 export default MainLayout;

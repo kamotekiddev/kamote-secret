@@ -1,18 +1,19 @@
 import type { Metadata } from "next";
-import { Inter } from "next/font/google";
+import { GeistSans } from "geist/font/sans";
+import { GeistMono } from "geist/font/mono";
 
 import ChakraProvider from "@/provider/ChakraProvider";
+import ColorModeBoot from "@/provider/ColorModeBoot";
 import MainLayout from "@/components/layouts/MainLayout";
 import ModalProvider from "@/provider/ModalProvider";
 import ReactQueryProvider from "@/provider/ReactQueryProvider";
 import AuthProvider from "@/provider/AuthProvider";
 
-const inter = Inter({ subsets: ["latin"] });
-
 export const metadata: Metadata = {
   title: "SecuKey Vault",
   description:
-    "SecuKey Vault is a highly secure and user-friendly web application designed to safeguard your most valuable digital secrets like passwords, secret phrase etc.",
+    "A personal vault for passwords and recovery phrases. Your login opens the app; your secret phrase unlocks each secret.",
+  themeColor: "#1B1D21",
 };
 
 export default function RootLayout({
@@ -21,8 +22,14 @@ export default function RootLayout({
   children: React.ReactNode;
 }) {
   return (
-    <html lang="en">
-      <body className={inter.className}>
+    <html
+      lang="en"
+      data-theme="dark"
+      style={{ colorScheme: "dark" }}
+      className={`${GeistSans.variable} ${GeistMono.variable}`}
+    >
+      <body>
+        <ColorModeBoot />
         <AuthProvider>
           <ChakraProvider>
             <ReactQueryProvider>
