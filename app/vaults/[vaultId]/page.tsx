@@ -1,12 +1,5 @@
-import { Box } from "@/components/chakra-components";
-import Secrets from "./components/Secrets";
+import SecretDetail from "./components/SecretDetail";
 
-const VaultId = () => {
-  return (
-    <Box p={4} overflow="auto">
-      <Secrets />
-    </Box>
-  );
-};
+const VaultId = () => <SecretDetail />;
 
 export default VaultId;

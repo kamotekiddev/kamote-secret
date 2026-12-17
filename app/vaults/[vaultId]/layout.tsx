@@ -1,19 +1,12 @@
 import { ReactNode } from "react";
-
-import Header from "./components/Header";
-import { Grid } from "@/components/chakra-components";
+import VaultPanels from "./components/VaultPanels";
 
 interface Props {
   children: ReactNode;
 }
 
-const Layout = async ({ children }: Props) => {
-  return (
-    <Grid templateRows="auto 1fr" overflow="hidden">
-      <Header />
-      {children}
-    </Grid>
-  );
+const Layout = ({ children }: Props) => {
+  return <VaultPanels>{children}</VaultPanels>;
 };
 
 export default Layout;

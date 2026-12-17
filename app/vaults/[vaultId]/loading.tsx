@@ -1,11 +1,3 @@
-import { Center, Spinner } from "@/components/chakra-components";
-
-const Loading = () => {
-  return (
-    <Center>
-      <Spinner />
-    </Center>
-  );
-};
+const Loading = () => null;
 
 export default Loading;

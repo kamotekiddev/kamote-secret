@@ -1,7 +1,5 @@
-import { Center } from "@/components/chakra-components";
+import VaultsIndex from "./components/VaultsIndex";
 
-const Vaults = () => {
-  return <Center p={4}>Please open a vault</Center>;
-};
+const Vaults = () => <VaultsIndex />;
 
 export default Vaults;
