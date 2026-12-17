@@ -1,5 +1,9 @@
-/** The one public address search engines and shared links should use. */
-export const SITE_URL = "https://secukey-vault.kamote.dev";
+/**
+ * The one public address search engines and shared links should use, from the
+ * SITE_URL environment variable. next.config.js fails a production build without it;
+ * the localhost fallback only applies in development.
+ */
+export const SITE_URL = new URL(process.env.SITE_URL ?? "http://localhost:3000").origin;
 export const SITE_NAME = "SecuKey Vault";
 export const SITE_DESCRIPTION =
   "A personal vault for passwords and recovery phrases. Your login opens the app; your secret phrase unlocks each secret.";
