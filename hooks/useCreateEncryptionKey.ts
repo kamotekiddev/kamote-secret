@@ -1,12 +1,8 @@
-import { User } from "@prisma/client";
 import axios, { AxiosError } from "axios";
 import { useMutation, useQueryClient } from "react-query";
 
 interface SuccessResponse {
-  data: {
-    message: string;
-    user: User;
-  };
+  data: { message: string };
 }
 
 const useCreateEncryptionKey = () => {

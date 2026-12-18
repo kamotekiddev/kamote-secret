@@ -5,7 +5,7 @@ import { useForm } from "react-hook-form";
 import { zodResolver } from "@hookform/resolvers/zod";
 import { useQuery } from "react-query";
 import axios, { AxiosError, isAxiosError } from "axios";
-import { User } from "@prisma/client";
+import { PublicUser } from "@/libs/publicUser";
 import { FiAlertTriangle } from "react-icons/fi";
 import {
   Button,
@@ -31,7 +31,7 @@ const formSchema = z.object({
 const defaultValues: z.infer<typeof formSchema> = { secretKey: "" };
 
 interface SuccessResponse {
-  data: { currentUser: User };
+  data: { currentUser: PublicUser };
 }
 
 const CreateEncryptionKeyModal = () => {
@@ -39,11 +39,11 @@ const CreateEncryptionKeyModal = () => {
   const { isOpen, onClose, onOpen } = useCreateEncryptionKeyModal();
   const { mutateAsync: createEncryptionKey, isLoading } = useCreateEncryptionKey();
 
-  const { data } = useQuery<SuccessResponse, AxiosError, User>({
+  const { data } = useQuery<SuccessResponse, AxiosError, PublicUser>({
     queryFn: () => axios.get("/api/user"),
     queryKey: ["current-user"],
     select: (response) => response.data.currentUser,
-    onSuccess: ({ secretKey }) => !secretKey && onOpen(),
+    onSuccess: ({ hasSecretKey }) => !hasSecretKey && onOpen(),
   });
 
   const {
@@ -56,7 +56,7 @@ const CreateEncryptionKeyModal = () => {
   });
 
   // The phrase is required: the dialog only closes once one exists.
-  const handleClose = () => data?.id && data.secretKey && onClose();
+  const handleClose = () => data?.id && data.hasSecretKey && onClose();
 
   const onSubmit = async (values: z.infer<typeof formSchema>) => {
     try {
