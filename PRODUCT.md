@@ -36,7 +36,7 @@ Two keys. Signing in (email/password or Google) only gets you into the app; ever
 
 ## Brand Commitments
 
-None binding. Current name "SecuKey Vault" (repo and Vercel project: kamote-secret) may change.
+None binding. Current name "SecuKey Vault" (repo and Vercel project: secukey-vault) may change.
 
 ## Evidence on Hand
 
