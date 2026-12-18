@@ -81,7 +81,7 @@ export async function PUT(req: Request, { params }: { params: Params }) {
 
     if (!correctKey)
       return NextResponse.json(
-        { message: "The inputtuted phrase is incorrect" },
+        { message: "That secret phrase is incorrect." },
         { status: 400 }
       );
 

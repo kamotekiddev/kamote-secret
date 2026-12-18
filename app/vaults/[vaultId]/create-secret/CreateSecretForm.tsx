@@ -116,7 +116,7 @@ const CreateSecretForm = () => {
           {fields.map((field, i) => (
             <Grid
               key={field.id}
-              templateColumns={{ base: "1fr auto", md: "200px 1fr auto" }}
+              templateColumns={{ base: "1fr auto", md: "200px 1fr auto", lg: "1fr auto", xl: "200px 1fr auto" }}
               gap={3}
               alignItems="end"
               p={4}
@@ -125,7 +125,7 @@ const CreateSecretForm = () => {
               borderColor="graphite.seam"
               borderRadius="md"
             >
-              <Box gridColumn={{ base: "1 / 2", md: "auto" }}>
+              <Box gridColumn={{ base: "1 / 2", md: "auto", lg: "1 / 2", xl: "auto" }}>
                 <FormInput
                   label="Field"
                   placeholder="e.g. Password"
@@ -134,7 +134,10 @@ const CreateSecretForm = () => {
                   error={errors.secrets?.[i]?.key?.message}
                 />
               </Box>
-              <Box gridColumn={{ base: "1 / 2", md: "auto" }} gridRow={{ base: 2, md: "auto" }}>
+              <Box
+                gridColumn={{ base: "1 / 2", md: "auto", lg: "1 / 2", xl: "auto" }}
+                gridRow={{ base: 2, md: "auto", lg: 2, xl: "auto" }}
+              >
                 <FormInput
                   label="Value"
                   fontFamily="mono"
@@ -145,9 +148,9 @@ const CreateSecretForm = () => {
                 />
               </Box>
               <IconButton
-                gridColumn={{ base: "2 / 3", md: "auto" }}
-                gridRow={{ base: "1 / 3", md: "auto" }}
-                alignSelf={{ base: "center", md: "end" }}
+                gridColumn={{ base: "2 / 3", md: "auto", lg: "2 / 3", xl: "auto" }}
+                gridRow={{ base: "1 / 3", md: "auto", lg: "1 / 3", xl: "auto" }}
+                alignSelf={{ base: "center", md: "end", lg: "center", xl: "end" }}
                 variant="ghost"
                 icon={<FiX />}
                 aria-label={`Remove field ${i + 1}`}

@@ -89,7 +89,7 @@ const VaultList = ({ isLoading, vaults, activeId }: Props) => {
                 {total}
               </Text>
               <Text as="span" srOnly>
-                {` secrets${unlocked ? `, ${unlocked} unlocked` : ""}`}
+                {` ${total === 1 ? "secret" : "secrets"}${unlocked ? `, ${unlocked} unlocked` : ""}`}
               </Text>
               <Icon
                 as={FiChevronRight}

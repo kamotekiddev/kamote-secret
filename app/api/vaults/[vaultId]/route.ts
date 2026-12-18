@@ -45,7 +45,11 @@ export async function DELETE(req: Request, { params }: Params) {
 
     if (!(await findOwnedVault(id, user.id))) return notFound();
 
-    const deletedVault = await prismadb.vault.delete({ where: { id } });
+    // Secret rows block a plain vault delete (ON DELETE RESTRICT), so remove them first, atomically.
+    const [, deletedVault] = await prismadb.$transaction([
+      prismadb.secret.deleteMany({ where: { vaultId: id } }),
+      prismadb.vault.delete({ where: { id } }),
+    ]);
 
     return NextResponse.json({
       message: "Vault deleted successfully",
