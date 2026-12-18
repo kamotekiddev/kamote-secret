@@ -1,5 +1,6 @@
 import { ReactNode } from "react";
-import { Box, Flex, Text } from "@/components/chakra-components";
+import Link from "next/link";
+import { Box, Button, Flex, Text } from "@/components/chakra-components";
 import { Brand } from "@/components/ui";
 
 /** Sign-in and sign-up: one panel on the graphite ground, the two-key promise beside it. */
@@ -22,6 +23,9 @@ const AuthLayout = ({ children }: { children: ReactNode }) => (
         Signing in opens the app. Each secret stays locked until you enter your
         separate secret phrase.
       </Text>
+      <Button as={Link} href="/privacy" variant="link" fontSize="13px" mt={3}>
+        Privacy policy
+      </Button>
     </Box>
   </Flex>
 );
