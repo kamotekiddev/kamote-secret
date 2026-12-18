@@ -1,5 +1,7 @@
 "use client";
 
+import { useEffect } from "react";
+import { usePathname } from "next/navigation";
 import * as z from "zod";
 import { useForm } from "react-hook-form";
 import { zodResolver } from "@hookform/resolvers/zod";
@@ -39,12 +41,21 @@ const CreateEncryptionKeyModal = () => {
   const { isOpen, onClose, onOpen } = useCreateEncryptionKeyModal();
   const { mutateAsync: createEncryptionKey, isLoading } = useCreateEncryptionKey();
 
+  // This modal is mounted for the whole app, but the phrase is only needed inside the vaults.
+  // Elsewhere (privacy policy, sign-in, 404) it would be an undismissable wall over public pages.
+  const onVaults = usePathname()?.startsWith("/vaults") ?? false;
+
   const { data } = useQuery<SuccessResponse, AxiosError, PublicUser>({
     queryFn: () => axios.get("/api/user"),
     queryKey: ["current-user"],
     select: (response) => response.data.currentUser,
-    onSuccess: ({ hasSecretKey }) => !hasSecretKey && onOpen(),
+    enabled: onVaults,
   });
+
+  const needsPhrase = onVaults && !!data && !data.hasSecretKey;
+  useEffect(() => {
+    if (needsPhrase) onOpen();
+  }, [needsPhrase, onOpen]);
 
   const {
     handleSubmit,
@@ -74,7 +85,7 @@ const CreateEncryptionKeyModal = () => {
   };
 
   return (
-    <Modal isOpen={isOpen} onClose={handleClose} isCentered closeOnOverlayClick={false}>
+    <Modal isOpen={isOpen && onVaults} onClose={handleClose} isCentered closeOnOverlayClick={false}>
       <ModalOverlay />
       <ModalContent as="form" onSubmit={handleSubmit(onSubmit)} noValidate>
         <ModalHeader>Set your secret phrase</ModalHeader>
