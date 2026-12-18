@@ -27,7 +27,7 @@ const FieldRow = ({ field }: { field: SecretField }) => {
 
   return (
     <Grid
-      templateColumns={{ base: "1fr auto", md: "160px 1fr auto" }}
+      templateColumns={{ base: "1fr auto", md: "160px 1fr auto", lg: "1fr auto", xl: "160px 1fr auto" }}
       alignItems="center"
       columnGap={4}
       rowGap={1}
@@ -45,7 +45,7 @@ const FieldRow = ({ field }: { field: SecretField }) => {
         letterSpacing="0.06em"
         textTransform="uppercase"
         color="graphite.muted"
-        gridColumn={{ base: "1 / -1", md: "auto" }}
+        gridColumn={{ base: "1 / -1", md: "auto", lg: "1 / -1", xl: "auto" }}
         noOfLines={1}
       >
         {field.key}
