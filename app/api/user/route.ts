@@ -32,7 +32,7 @@ export async function PUT(req: Request) {
       data: { secretKey: encryptedSecretKey },
     });
 
-    return NextResponse.json({ message: "Encryption Key Added.", user });
+    return NextResponse.json({ message: "Your secret phrase is set.", user });
   } catch (error) {
     return NextResponse.json({ message: "Internal Server Error", error });
   }
